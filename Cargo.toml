@@ -1,8 +1,13 @@
 [workspace]
 resolver = "3"
-members = ["core"]
+members = ["core", "app"]
 
 [workspace.package]
 version = "0.1.0"
 edition = "2024"
 license = "MIT OR Apache-2.0"
+
+[workspace.dependencies]
+organa-core = { path = "core" }
+chrono = { version = "0.4.46", features = ["serde"] }
+uuid = { version = "1.30.0", features = ["v7", "serde"] }
