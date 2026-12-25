@@ -1,0 +1,13 @@
+[package]
+name = "organa-core"
+description = "Data model, local storage and sync for Organa"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+chrono = { version = "0.4.46", features = ["serde"] }
+rusqlite = { version = "0.44.0", features = ["bundled", "chrono"] }
+serde = { version = "1.0.230", features = ["derive"] }
+thiserror = "2.0.24"
+uuid = { version = "1.30.0", features = ["v7", "serde"] }
