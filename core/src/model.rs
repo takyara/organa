@@ -1,3 +1,5 @@
+use std::str::FromStr;
+
 use chrono::{DateTime, NaiveDate, Utc};
 use serde::{Deserialize, Serialize};
 use uuid::Uuid;
@@ -21,10 +23,10 @@ impl Space {
     }
 }
 
-impl TryFrom<&str> for Space {
-    type Error = Error;
+impl FromStr for Space {
+    type Err = Error;
 
-    fn try_from(code: &str) -> Result<Self, Self::Error> {
+    fn from_str(code: &str) -> Result<Self, Self::Err> {
         match code {
             "personal" => Ok(Space::Personal),
             "work" => Ok(Space::Work),

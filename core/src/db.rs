@@ -228,7 +228,7 @@ impl RawTask {
                 .map_err(|e| Error::InvalidData(format!("uuid {}: {e}", self.id)))?,
             title: self.title,
             description: self.description,
-            space: Space::try_from(self.space.as_str())?,
+            space: self.space.parse()?,
             priority: Priority::try_from(self.priority)?,
             due: self.due,
             done: self.done,
